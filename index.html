@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palestine4evr | Represent. Resist. Rise.</title>
+  <meta name="description" content="Palestine4evr — a clothing brand rooted in heritage, resistance, and pride. Wear your identity. Represent. Resist. Rise.">
+  <meta property="og:title" content="Palestine4evr | Represent. Resist. Rise.">
+  <meta property="og:description" content="Clothing rooted in heritage, resistance, and pride.">
+  <meta property="og:type" content="website">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'flag-green': '#009736',
+            'flag-red': '#CE1126',
+            'flag-black': '#000000',
+            'flag-white': '#FFFFFF',
+            'dark': '#0a0a0a',
+            'dark-card': '#141414',
+            'dark-border': '#222222',
+          },
+          fontFamily: {
+            heading: ['Inter', 'sans-serif'],
+            accent: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; overflow-x: hidden; background: #0a0a0a; }
+    .font-accent { font-family: 'Playfair Display', serif; }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .flag-stripe-top {
+      background: linear-gradient(90deg, #000000 33%, #FFFFFF 33%, #FFFFFF 66%, #009736 66%);
+      height: 4px;
+    }
+    .text-gradient-flag {
+      background: linear-gradient(90deg, #CE1126, #FFFFFF, #009736);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-keffiyeh {
+      background-image:
+        linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.03) 50%, transparent 50%),
+        linear-gradient(-45deg, transparent 40%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.03) 50%, transparent 50%);
+      background-size: 30px 30px;
+    }
+    .glow-green { box-shadow: 0 0 40px rgba(0, 151, 54, 0.15); }
+    .glow-red { box-shadow: 0 0 40px rgba(206, 17, 38, 0.15); }
+    .shirt-card:hover .shirt-img { transform: scale(1.05); }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-anim { animation: float 6s ease-in-out infinite; }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .slide-left { animation: slideInLeft 0.8s ease-out forwards; }
+    .slide-right { animation: slideInRight 0.8s ease-out 0.2s forwards; opacity: 0; }
+  </style>
+</head>
+<body class="text-white">
+
+  <!-- Flag Stripe Accent -->
+  <div class="flag-stripe-top fixed top-0 left-0 w-full z-[60]"></div>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav x-data="{ open: false, scrolled: false }"
+       @scroll.window="scrolled = (window.scrollY > 50)"
+       :class="scrolled ? 'bg-black/95 backdrop-blur-md shadow-lg' : 'bg-transparent'"
+       class="fixed top-1 w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4">
+        <a href="index.html" class="text-2xl font-black tracking-tight">
+          <span class="text-flag-green">Palestine</span><span class="text-flag-red">4</span><span class="text-white">evr</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="text-white font-semibold text-sm uppercase tracking-widest border-b-2 border-flag-green pb-1">Home</a>
+          <a href="shop.html" class="text-gray-400 hover:text-white text-sm uppercase tracking-widest transition-colors">Shop</a>
+          <a href="about.html" class="text-gray-400 hover:text-white text-sm uppercase tracking-widest transition-colors">About</a>
+          <a href="contact.html" class="bg-flag-green text-white px-6 py-2 rounded-none font-bold text-sm uppercase tracking-widest hover:bg-green-600 transition-all">Contact</a>
+        </div>
+
+        <button @click="open = !open" class="md:hidden text-white">
+          <i x-show="!open" class="fas fa-bars text-xl"></i>
+          <i x-show="open" class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+
+      <div x-show="open" x-transition class="md:hidden pb-4 border-t border-dark-border">
+        <a href="index.html" class="block py-3 text-white font-semibold uppercase tracking-widest text-sm">Home</a>
+        <a href="shop.html" class="block py-3 text-gray-400 hover:text-white uppercase tracking-widest text-sm border-t border-dark-border">Shop</a>
+        <a href="about.html" class="block py-3 text-gray-400 hover:text-white uppercase tracking-widest text-sm border-t border-dark-border">About</a>
+        <a href="contact.html" class="block py-3 text-flag-green font-semibold uppercase tracking-widest text-sm border-t border-dark-border">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="min-h-screen flex items-center justify-center relative overflow-hidden hero-keffiyeh">
+    <!-- Decorative elements -->
+    <div class="absolute top-0 left-0 w-full h-full">
+      <div class="absolute top-20 left-10 w-72 h-72 bg-flag-green/5 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-20 right-10 w-96 h-96 bg-flag-red/5 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-white/5 rounded-full"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-white/5 rounded-full"></div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 text-center relative z-10 pt-20">
+      <div class="slide-left">
+        <p class="text-flag-green uppercase tracking-[0.3em] text-sm md:text-base font-bold mb-6">Clothing with a cause</p>
+      </div>
+
+      <h1 class="text-6xl md:text-8xl lg:text-9xl font-black leading-[0.85] mb-8 slide-left">
+        <span class="text-flag-green">Palestine</span><br>
+        <span class="text-flag-red text-7xl md:text-9xl lg:text-[10rem]">4</span><span class="text-white">evr</span>
+      </h1>
+
+      <div class="slide-right">
+        <p class="text-2xl md:text-4xl font-accent italic text-gray-300 mb-4">
+          Represent. Resist. Rise.
+        </p>
+        <div class="w-24 h-1 bg-gradient-to-r from-flag-red via-white to-flag-green mx-auto mb-10"></div>
+        <p class="text-lg md:text-xl text-gray-500 max-w-xl mx-auto mb-10">
+          Wear your heritage. Every thread tells a story of resilience, culture, and unbreakable spirit.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center slide-right">
+        <a href="shop.html" class="bg-flag-green text-white px-10 py-4 font-bold text-lg uppercase tracking-wider hover:bg-green-600 active:scale-95 transition-all duration-200 inline-flex items-center justify-center gap-2">
+          Shop Now <i class="fas fa-arrow-right text-sm"></i>
+        </a>
+        <a href="about.html" class="border-2 border-white/30 text-white px-10 py-4 font-bold text-lg uppercase tracking-wider hover:border-white hover:bg-white/5 transition-all duration-200">
+          Our Story
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==================== FEATURED COLLECTION ==================== -->
+  <section id="featured" class="py-20 md:py-32 bg-dark relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-flag-green/[0.02] to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-16">
+        <p class="text-flag-green uppercase tracking-[0.3em] text-sm font-bold mb-4 fade-in">The Collection</p>
+        <h2 class="text-4xl md:text-6xl font-black mb-4 fade-in" style="transition-delay: 0.1s">Featured Drops</h2>
+        <div class="w-16 h-1 bg-flag-red mx-auto fade-in" style="transition-delay: 0.2s"></div>
+      </div>
+
+      <div x-data="{ view: 'front' }" class="max-w-lg mx-auto fade-in" style="transition-delay: 0.1s">
+        <!-- Image area -->
+        <div class="bg-dark-card border border-dark-border overflow-hidden mb-6 relative cursor-pointer" @click="view = view === 'front' ? 'back' : 'front'">
+          <img x-show="view === 'front'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" src="images/Front.png" alt="Palestine 4EVR Tee — Front" class="w-full">
+          <img x-show="view === 'back'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" src="images/Back.png" alt="Palestine 4EVR Tee — Back" class="w-full">
+          <div class="absolute top-3 left-3 bg-flag-red text-white text-xs font-bold px-3 py-1 uppercase tracking-wider">New Drop</div>
+        </div>
+
+        <!-- Front / Back toggle -->
+        <div class="flex justify-center gap-3 mb-6">
+          <button @click="view = 'front'" :class="view === 'front' ? 'bg-flag-green text-white border-flag-green' : 'text-gray-400 border-dark-border hover:border-flag-green hover:text-white'" class="text-sm font-bold uppercase tracking-wider border px-6 py-2 transition-all">Front</button>
+          <button @click="view = 'back'" :class="view === 'back' ? 'bg-flag-green text-white border-flag-green' : 'text-gray-400 border-dark-border hover:border-flag-green hover:text-white'" class="text-sm font-bold uppercase tracking-wider border px-6 py-2 transition-all">Back</button>
+        </div>
+
+        <!-- Product info -->
+        <div class="text-center">
+          <h3 class="font-bold text-2xl mb-1">Palestine 4EVR Tee — Black</h3>
+          <p class="text-gray-500 text-sm mb-3">Premium cotton · Unisex fit</p>
+          <p class="text-flag-green font-bold text-2xl mb-6">$35</p>
+          <a href="shop.html" class="inline-flex items-center gap-3 bg-flag-green text-white px-10 py-4 font-bold text-lg uppercase tracking-wider hover:bg-green-600 active:scale-95 transition-all duration-200">
+            Shop Now <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BRAND STORY PREVIEW ==================== -->
+  <section class="py-20 md:py-32 bg-black relative overflow-hidden">
+    <div class="absolute left-0 top-0 w-1 h-full bg-gradient-to-b from-flag-green via-white to-flag-red"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div>
+          <p class="text-flag-red uppercase tracking-[0.3em] text-sm font-bold mb-4 fade-in">Our Story</p>
+          <h2 class="text-4xl md:text-6xl font-black mb-6 leading-tight fade-in" style="transition-delay: 0.1s">
+            More Than<br><span class="text-flag-green">Clothing</span>
+          </h2>
+          <p class="text-xl text-gray-400 leading-relaxed mb-6 fade-in" style="transition-delay: 0.2s">
+            Palestine4evr isn't just a brand — it's a movement. Every piece we create carries the weight of history, the fire of resistance, and the beauty of a culture that refuses to be erased.
+          </p>
+          <p class="text-lg text-gray-500 leading-relaxed mb-8 fade-in" style="transition-delay: 0.3s">
+            When you wear Palestine4evr, you're making a statement. You're saying that heritage matters, that identity is strength, and that some things last forever.
+          </p>
+          <a href="about.html" class="inline-flex items-center gap-2 text-flag-green font-bold uppercase tracking-wider hover:gap-4 transition-all duration-300 fade-in" style="transition-delay: 0.4s">
+            Read Our Full Story <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="fade-in" style="transition-delay: 0.2s">
+          <div class="relative">
+            <div class="bg-gradient-to-br from-flag-green/20 via-dark-card to-flag-red/20 aspect-square rounded-none flex items-center justify-center glow-green">
+              <div class="text-center">
+                <p class="text-8xl md:text-9xl font-black text-white/10">4</p>
+                <p class="text-xl font-accent italic text-gray-600 -mt-4">forever</p>
+              </div>
+            </div>
+            <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-flag-green/20 -z-10"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VALUES SECTION ==================== -->
+  <section class="py-20 md:py-32 bg-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <p class="text-flag-red uppercase tracking-[0.3em] text-sm font-bold mb-4 fade-in">What We Stand For</p>
+        <h2 class="text-4xl md:text-6xl font-black fade-in" style="transition-delay: 0.1s">Built on Values</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="border border-dark-border p-10 hover:border-flag-green/50 transition-all duration-500 group fade-in" style="transition-delay: 0.1s">
+          <div class="w-16 h-16 border-2 border-flag-green text-flag-green flex items-center justify-center text-2xl mb-6 group-hover:bg-flag-green group-hover:text-white transition-all duration-300">
+            <i class="fas fa-fist-raised"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Resistance</h3>
+          <p class="text-gray-500 leading-relaxed">Every design is an act of defiance. We create pieces that speak truth and refuse silence.</p>
+        </div>
+
+        <div class="border border-dark-border p-10 hover:border-flag-red/50 transition-all duration-500 group fade-in" style="transition-delay: 0.2s">
+          <div class="w-16 h-16 border-2 border-flag-red text-flag-red flex items-center justify-center text-2xl mb-6 group-hover:bg-flag-red group-hover:text-white transition-all duration-300">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Heritage</h3>
+          <p class="text-gray-500 leading-relaxed">Rooted in centuries of culture, art, and tradition. We wear our history with pride.</p>
+        </div>
+
+        <div class="border border-dark-border p-10 hover:border-white/30 transition-all duration-500 group fade-in" style="transition-delay: 0.3s">
+          <div class="w-16 h-16 border-2 border-white text-white flex items-center justify-center text-2xl mb-6 group-hover:bg-white group-hover:text-black transition-all duration-300">
+            <i class="fas fa-hands-holding"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Community</h3>
+          <p class="text-gray-500 leading-relaxed">Built by the people, for the people. A portion of every sale goes back to support Palestinian communities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA BANNER ==================== -->
+  <section class="py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-flag-green via-flag-green/80 to-flag-green"></div>
+    <div class="absolute inset-0 hero-keffiyeh opacity-30"></div>
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+      <h2 class="text-4xl md:text-6xl font-black text-white mb-6 fade-in">
+        Join the Movement
+      </h2>
+      <p class="text-xl text-white/80 mb-10 max-w-2xl mx-auto fade-in" style="transition-delay: 0.1s">
+        Be the first to know when new drops land. Sign up and represent.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto fade-in" style="transition-delay: 0.2s">
+        <input type="email" placeholder="Your email address" class="flex-1 px-6 py-4 bg-black/30 border border-white/30 text-white placeholder-white/50 outline-none focus:border-white transition-colors">
+        <button class="bg-black text-white px-8 py-4 font-bold uppercase tracking-wider hover:bg-gray-900 active:scale-95 transition-all">
+          Notify Me
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-black border-t border-dark-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div>
+          <h3 class="text-2xl font-black mb-4">
+            <span class="text-flag-green">Palestine</span><span class="text-flag-red">4</span><span class="text-white">evr</span>
+          </h3>
+          <p class="text-gray-500 leading-relaxed mb-6">
+            Clothing rooted in heritage, resistance, and pride. Every piece tells a story that lasts forever.
+          </p>
+          <div class="flex gap-4">
+            <a href="#" class="w-10 h-10 border border-dark-border flex items-center justify-center text-gray-500 hover:border-flag-green hover:text-flag-green transition-all">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="w-10 h-10 border border-dark-border flex items-center justify-center text-gray-500 hover:border-flag-green hover:text-flag-green transition-all">
+              <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="#" class="w-10 h-10 border border-dark-border flex items-center justify-center text-gray-500 hover:border-flag-green hover:text-flag-green transition-all">
+              <i class="fab fa-x-twitter"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-widest text-white mb-6">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="index.html" class="text-gray-500 hover:text-flag-green transition-colors">Home</a></li>
+            <li><a href="shop.html" class="text-gray-500 hover:text-flag-green transition-colors">Shop</a></li>
+            <li><a href="about.html" class="text-gray-500 hover:text-flag-green transition-colors">About</a></li>
+            <li><a href="contact.html" class="text-gray-500 hover:text-flag-green transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-widest text-white mb-6">Get In Touch</h4>
+          <ul class="space-y-3">
+            <li class="text-gray-500"><i class="fas fa-envelope text-flag-green mr-3"></i>hello@Palestine4evr.com</li>
+            <li class="text-gray-500"><i class="fab fa-instagram text-flag-green mr-3"></i>@Palestine4evr</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-dark-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-600 text-sm">&copy; <span id="year"></span> Palestine4evr. All rights reserved.</p>
+        <div class="flex items-center gap-2 mt-4 md:mt-0">
+          <div class="w-3 h-3 bg-flag-green"></div>
+          <div class="w-3 h-3 bg-white"></div>
+          <div class="w-3 h-3 bg-flag-red"></div>
+          <div class="w-3 h-3 bg-black border border-gray-700"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Flag stripe bottom -->
+  <div class="h-1 bg-gradient-to-r from-flag-green via-white to-flag-red"></div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.addEventListener('DOMContentLoaded', function() {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+    });
+  </script>
+</body>
+</html>

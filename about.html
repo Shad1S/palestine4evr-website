@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Palestine4evr</title>
+  <meta name="description" content="The story behind Palestine4evr — a clothing brand born from heritage, resistance, and the belief that some things last forever.">
+  <meta property="og:title" content="About | Palestine4evr">
+  <meta property="og:description" content="The story behind Palestine4evr.">
+  <meta property="og:type" content="website">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'flag-green': '#009736',
+            'flag-red': '#CE1126',
+            'flag-black': '#000000',
+            'flag-white': '#FFFFFF',
+            'dark': '#0a0a0a',
+            'dark-card': '#141414',
+            'dark-border': '#222222',
+          },
+          fontFamily: {
+            heading: ['Inter', 'sans-serif'],
+            accent: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; overflow-x: hidden; background: #0a0a0a; }
+    .font-accent { font-family: 'Playfair Display', serif; }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .flag-stripe-top {
+      background: linear-gradient(90deg, #000000 33%, #FFFFFF 33%, #FFFFFF 66%, #009736 66%);
+      height: 4px;
+    }
+    .hero-keffiyeh {
+      background-image:
+        linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.03) 50%, transparent 50%),
+        linear-gradient(-45deg, transparent 40%, rgba(255,255,255,0.03) 40%, rgba(255,255,255,0.03) 50%, transparent 50%);
+      background-size: 30px 30px;
+    }
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #009736, #CE1126);
+      transform: translateX(-50%);
+    }
+    @media (max-width: 768px) {
+      .timeline-line { left: 20px; }
+    }
+  </style>
+</head>
+<body class="text-white">
+
+  <div class="flag-stripe-top fixed top-0 left-0 w-full z-[60]"></div>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav x-data="{ open: false }" class="fixed top-1 w-full z-50 bg-black/95 backdrop-blur-md shadow-lg transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4">
+        <a href="index.html" class="text-2xl font-black tracking-tight">
+          <span class="text-flag-green">Palestine</span><span class="text-flag-red">4</span><span class="text-white">evr</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html" class="text-gray-400 hover:text-white text-sm uppercase tracking-widest transition-colors">Home</a>
+          <a href="shop.html" class="text-gray-400 hover:text-white text-sm uppercase tracking-widest transition-colors">Shop</a>
+          <a href="about.html" class="text-white font-semibold text-sm uppercase tracking-widest border-b-2 border-flag-green pb-1">About</a>
+          <a href="contact.html" class="bg-flag-green text-white px-6 py-2 rounded-none font-bold text-sm uppercase tracking-widest hover:bg-green-600 transition-all">Contact</a>
+        </div>
+        <button @click="open = !open" class="md:hidden text-white">
+          <i x-show="!open" class="fas fa-bars text-xl"></i>
+          <i x-show="open" class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      <div x-show="open" x-transition class="md:hidden pb-4 border-t border-dark-border">
+        <a href="index.html" class="block py-3 text-gray-400 hover:text-white uppercase tracking-widest text-sm">Home</a>
+        <a href="shop.html" class="block py-3 text-gray-400 hover:text-white uppercase tracking-widest text-sm border-t border-dark-border">Shop</a>
+        <a href="about.html" class="block py-3 text-white font-semibold uppercase tracking-widest text-sm border-t border-dark-border">About</a>
+        <a href="contact.html" class="block py-3 text-flag-green font-semibold uppercase tracking-widest text-sm border-t border-dark-border">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== ABOUT HERO ==================== -->
+  <section class="pt-28 pb-20 md:pt-36 md:pb-28 bg-black hero-keffiyeh relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-dark"></div>
+    <div class="absolute top-20 right-10 w-96 h-96 bg-flag-green/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 left-10 w-72 h-72 bg-flag-red/5 rounded-full blur-3xl"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <p class="text-flag-green uppercase tracking-[0.3em] text-sm font-bold mb-6">Our Story</p>
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight">
+        The Story<br>Behind <span class="text-flag-green">4evr</span>
+      </h1>
+      <div class="w-24 h-1 bg-gradient-to-r from-flag-red via-white to-flag-green mx-auto mb-8"></div>
+      <p class="text-xl md:text-2xl text-gray-400 font-accent italic max-w-2xl mx-auto">
+        "Some things are bigger than fashion. Some things last forever."
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== THE MISSION ==================== -->
+  <section class="py-20 md:py-32 bg-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div class="fade-in">
+          <div class="relative">
+            <div class="bg-gradient-to-br from-flag-green/20 via-dark-card to-flag-red/10 aspect-[4/5] flex items-center justify-center">
+              <div class="text-center p-8">
+                <p class="text-7xl md:text-8xl font-black text-white/10 mb-4">P4E</p>
+                <p class="text-flag-green uppercase tracking-[0.3em] text-sm font-bold">Est. 2026</p>
+              </div>
+            </div>
+            <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-flag-red/20 -z-10"></div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-flag-red uppercase tracking-[0.3em] text-sm font-bold mb-4 fade-in">The Mission</p>
+          <h2 class="text-4xl md:text-5xl font-black mb-8 leading-tight fade-in" style="transition-delay: 0.1s">
+            Clothing That<br>Carries <span class="text-flag-green">Meaning</span>
+          </h2>
+          <p class="text-lg text-gray-400 leading-relaxed mb-6 fade-in" style="transition-delay: 0.2s">
+            Palestine4evr was born from a simple truth: identity matters. In a world that tries to erase histories and silence voices, what you wear can be a powerful form of expression.
+          </p>
+          <p class="text-lg text-gray-400 leading-relaxed mb-6 fade-in" style="transition-delay: 0.3s">
+            We create premium clothing that lets you wear your heritage with pride. Every design is intentional. Every thread carries the weight of a story that stretches back thousands of years.
+          </p>
+          <p class="text-lg text-gray-400 leading-relaxed fade-in" style="transition-delay: 0.4s">
+            This isn't fast fashion. This is fashion with a purpose — pieces that spark conversations, build connections, and remind the world that Palestine is forever.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THE VALUES ==================== -->
+  <section class="py-20 md:py-32 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <p class="text-flag-green uppercase tracking-[0.3em] text-sm font-bold mb-4 fade-in">What Drives Us</p>
+        <h2 class="text-4xl md:text-6xl font-black fade-in" style="transition-delay: 0.1s">Our Pillars</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Pillar 1 -->
+        <div class="border border-dark-border p-10 relative overflow-hidden group hover:border-flag-green/50 transition-all duration-500 fade-in" style="transition-delay: 0.1s">
+          <div class="absolute top-0 left-0 w-1 h-full bg-flag-green transform scale-y-0 group-hover:scale-y-100 transition-transform duration-500 origin-top"></div>
+          <span class="text-6xl font-black text-white/5 absolute top-4 right-6">01</span>
+          <div class="relative z-10">
+            <i class="fas fa-fist-raised text-flag-green text-3xl mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4">Represent</h3>
+            <p class="text-gray-500 leading-relaxed">
+              Every piece we make is a declaration. When you put on a Palestine4evr shirt, you're telling the world who you are and what you stand for. Representation isn't optional — it's essential.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="border border-dark-border p-10 relative overflow-hidden group hover:border-flag-red/50 transition-all duration-500 fade-in" style="transition-delay: 0.2s">
+          <div class="absolute top-0 left-0 w-1 h-full bg-flag-red transform scale-y-0 group-hover:scale-y-100 transition-transform duration-500 origin-top"></div>
+          <span class="text-6xl font-black text-white/5 absolute top-4 right-6">02</span>
+          <div class="relative z-10">
+            <i class="fas fa-fire text-flag-red text-3xl mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4">Resist</h3>
+            <p class="text-gray-500 leading-relaxed">
+              Resistance takes many forms. Ours is creative. We use design, culture, and community to push back against erasure. Every purchase is a small act of defiance.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="border border-dark-border p-10 relative overflow-hidden group hover:border-white/30 transition-all duration-500 fade-in" style="transition-delay: 0.3s">
+          <div class="absolute top-0 left-0 w-1 h-full bg-white transform scale-y-0 group-hover:scale-y-100 transition-transform duration-500 origin-top"></div>
+          <span class="text-6xl font-black text-white/5 absolute top-4 right-6">03</span>
+          <div class="relative z-10">
+            <i class="fas fa-arrow-trend-up text-white text-3xl mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4">Rise</h3>
+            <p class="text-gray-500 leading-relaxed">
+              We rise by lifting each other. A portion of every sale supports Palestinian communities. When we grow, the community grows with us.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 4 -->
+        <div class="border border-dark-border p-10 relative overflow-hidden group hover:border-flag-green/50 transition-all duration-500 fade-in" style="transition-delay: 0.4s">
+          <div class="absolute top-0 left-0 w-1 h-full bg-flag-green transform scale-y-0 group-hover:scale-y-100 transition-transform duration-500 origin-top"></div>
+          <span class="text-6xl font-black text-white/5 absolute top-4 right-6">04</span>
+          <div class="relative z-10">
+            <i class="fas fa-gem text-flag-green text-3xl mb-6"></i>
+            <h3 class="text-2xl font-bold mb-4">Quality Over Everything</h3>
+            <p class="text-gray-500 leading-relaxed">
+              We don't cut corners. Premium fabrics, thoughtful designs, and construction that lasts. If it has our name on it, it has to be worth wearing every single day.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROMISE SECTION ==================== -->
+  <section class="py-20 md:py-32 bg-dark relative overflow-hidden">
+    <div class="absolute left-0 top-0 w-1 h-full bg-gradient-to-b from-flag-green via-white to-flag-red"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-flag-red uppercase tracking-[0.3em] text-sm font-bold mb-4 fade-in">Our Promise</p>
+      <h2 class="text-4xl md:text-6xl font-black mb-8 fade-in" style="transition-delay: 0.1s">
+        What You <span class="text-flag-green">Get</span>
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
+        <div class="text-center fade-in" style="transition-delay: 0.1s">
+          <div class="w-16 h-16 border-2 border-flag-green text-flag-green flex items-center justify-center text-2xl mx-auto mb-4">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <h3 class="font-bold mb-2">100% Cotton</h3>
+          <p class="text-gray-500 text-sm">Premium heavyweight fabric that feels amazing</p>
+        </div>
+        <div class="text-center fade-in" style="transition-delay: 0.2s">
+          <div class="w-16 h-16 border-2 border-flag-green text-flag-green flex items-center justify-center text-2xl mx-auto mb-4">
+            <i class="fas fa-palette"></i>
+          </div>
+          <h3 class="font-bold mb-2">Original Designs</h3>
+          <p class="text-gray-500 text-sm">Every piece is designed in-house with intention</p>
+        </div>
+        <div class="text-center fade-in" style="transition-delay: 0.3s">
+          <div class="w-16 h-16 border-2 border-flag-green text-flag-green flex items-center justify-center text-2xl mx-auto mb-4">
+            <i class="fas fa-hand-holding-heart"></i>
+          </div>
+          <h3 class="font-bold mb-2">Gives Back</h3>
+          <p class="text-gray-500 text-sm">A portion of every sale supports the community</p>
+        </div>
+        <div class="text-center fade-in" style="transition-delay: 0.4s">
+          <div class="w-16 h-16 border-2 border-flag-green text-flag-green flex items-center justify-center text-2xl mx-auto mb-4">
+            <i class="fas fa-truck-fast"></i>
+          </div>
+          <h3 class="font-bold mb-2">Fast Shipping</h3>
+          <p class="text-gray-500 text-sm">Quick delivery straight to your door</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA ==================== -->
+  <section class="py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-flag-green via-flag-green/80 to-flag-green"></div>
+    <div class="absolute inset-0 hero-keffiyeh opacity-30"></div>
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+      <h2 class="text-4xl md:text-6xl font-black text-white mb-6 fade-in">
+        Ready to Represent?
+      </h2>
+      <p class="text-xl text-white/80 mb-10 fade-in" style="transition-delay: 0.1s">
+        Check out the collection and find your piece.
+      </p>
+      <a href="shop.html" class="inline-flex items-center gap-2 bg-black text-white px-10 py-4 font-bold text-lg uppercase tracking-wider hover:bg-gray-900 active:scale-95 transition-all duration-200 fade-in" style="transition-delay: 0.2s">
+        Shop Now <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-black border-t border-dark-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div>
+          <h3 class="text-2xl font-black mb-4">
+            <span class="text-flag-green">Palestine</span><span class="text-flag-red">4</span><span class="text-white">evr</span>
+          </h3>
+          <p class="text-gray-500 leading-relaxed mb-6">
+            Clothing rooted in heritage, resistance, and pride. Every piece tells a story that lasts forever.
+          </p>
+          <div class="flex gap-4">
+            <a href="#" class="w-10 h-10 border border-dark-border flex items-center justify-center text-gray-500 hover:border-flag-green hover:text-flag-green transition-all"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="w-10 h-10 border border-dark-border flex items-center justify-center text-gray-500 hover:border-flag-green hover:text-flag-green transition-all"><i class="fab fa-tiktok"></i></a>
+            <a href="#" class="w-10 h-10 border border-dark-border flex items-center justify-center text-gray-500 hover:border-flag-green hover:text-flag-green transition-all"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-widest text-white mb-6">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="index.html" class="text-gray-500 hover:text-flag-green transition-colors">Home</a></li>
+            <li><a href="shop.html" class="text-gray-500 hover:text-flag-green transition-colors">Shop</a></li>
+            <li><a href="about.html" class="text-gray-500 hover:text-flag-green transition-colors">About</a></li>
+            <li><a href="contact.html" class="text-gray-500 hover:text-flag-green transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-widest text-white mb-6">Get In Touch</h4>
+          <ul class="space-y-3">
+            <li class="text-gray-500"><i class="fas fa-envelope text-flag-green mr-3"></i>hello@Palestine4evr.com</li>
+            <li class="text-gray-500"><i class="fab fa-instagram text-flag-green mr-3"></i>@Palestine4evr</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-dark-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-600 text-sm">&copy; <span id="year"></span> Palestine4evr. All rights reserved.</p>
+        <div class="flex items-center gap-2 mt-4 md:mt-0">
+          <div class="w-3 h-3 bg-flag-green"></div>
+          <div class="w-3 h-3 bg-white"></div>
+          <div class="w-3 h-3 bg-flag-red"></div>
+          <div class="w-3 h-3 bg-black border border-gray-700"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="h-1 bg-gradient-to-r from-flag-green via-white to-flag-red"></div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.addEventListener('DOMContentLoaded', function() {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
+    });
+  </script>
+</body>
+</html>
